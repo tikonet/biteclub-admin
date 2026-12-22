@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "biteclub-admin",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2024-12-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "vars": {
+    "AUTH_MODE": "auth0",
+    "AUTH0_ROLES_CLAIM": "https://biteclub.app/roles",
+    "APP_NAME": "BiteClub Admin"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "biteclub-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ]
+}
